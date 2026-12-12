@@ -106,20 +106,310 @@ button:disabled{opacity:.4;cursor:default}
 <script>
 // ---------- Fallback answer engine ----------
 const D={
-selfdoubt:"No just undercaffeinated and overthinking|You judge yourself badly and unfairly|People who ask this are usually fine|Your inner critic needs better material|Plot twist you are doing fine|You are unfinished not a failure|The mirror is lying again|Be nice to yourself the spirits are|Not even close try again tomorrow|You are being unfair to someone I like|Tired maybe but never that|The spirits vote you are fine",
-romance:"Love exists your timing does not|They like you tell them|Delete the app meet someone|Love arrives when you stop checking|Raise your standards not your hopes|Stop auditioning start being yourself|Soon but wear something decent|Your type is the problem|Someone nearby is equally nervous|Love needs you to show up|The right one will not need decoding|Yes but not who you expect|Stop dating your imagination|They are real and slightly late|Your ex is not a sign|Romance waits behind your pride|Someone is rehearsing hello for you|Fewer red flags more green lights",
-relationship:"They miss you but hide it|They still check your profile|Say the thing already|They are as nervous as you|Closer than the group chat suggests|They wish you would text first|Pride is costing you both|Their silence is not a no|They think of you annoyingly often|Ask them directly|Mixed signals are just signals|They are waiting for you to move|They remember the small things|Stop reading tea leaves in texts|The answer is in their actions|They care more than they show",
-wealth:"Money follows boring consistent habits|Wealth comes after you stop spending it|Fortune favors the stubbornly prepared|Success wears unglamorous clothes|Cash arrives late but dramatically|The treasure is your persistence|Invest in skills not fantasies|Comfortable yes rich eventually|Your savings account is lonely|Wealth yes peace costs extra|Stop buying things to feel richer|A side hustle is calling|Your bank balance fears your potential|Rich in stories poor in timing|Money loves a good spreadsheet|Pay yourself first the stars insist",
-career:"Quit the job not yourself|Your boss fears your potential|Another door awaits bring a crowbar|Stop waiting to be noticed|Resign dramatically but after payday|Your talent is overqualified for this|Opportunity knocks you keep muting it|Ask for the promotion already|Change careers your future self insists|The corner office is overrated|Update your resume before they notice|Your next job is already hiring|This meeting could have been an email|Hard work yes visibility too|Trust the offer that scares you|Burnout is not a personality",
-future:"Chaos then unexpected competence|The plot twist is you|Brace for a pleasant disaster|Good things arrive inconveniently|A wiser you waits ahead|Better than feared worse than hoped|The best chapter has not started|Something changes you will hate briefly|Fewer worries more laundry|Your future needs a rewrite|The sequel beats the original|Expect plot holes and a happy ending|The universe is drafting your comeback|Next year is nicer than this one|A big surprise and a small mess|You will laugh about this later",
-decision:"Do it afraid not unprepared|Pick the option you regret less|You already know ask anyway|Delay is also a decision|The brave choice is boring|Sleep on it not forever|Choose the path with better stories|If it scares you slightly yes|Fear is not a compass|The other option is worse|Flip a coin notice your disappointment|Your gut called it already|Say yes then figure it out|Walk away it is not worth it|Choose peace over proving a point|Future you votes yes",
-friendship:"Trust the friend who tells truth|Not everyone claps when you win|Keep the friends who show up|One friend deserves an apology|Reach out they are waiting|Loyalty is shown not posted|Fewer friends better friends|Someone you doubt is loyal|Trust slowly like a cat|The loud ones leave first|Your real friends are not performing|Someone misses you and will not say|Group chats lie friendships do not|Forgive the small betrayals not the big",
-growth:"Let go of that grudge|You are not behind just unfinished|Forgive yourself the cringe years|Stop auditioning for people leaving|Release the version nobody asked for|Growth feels like inconvenience|Drop the weight not the dream|Be kinder to yourself already|Progress hides in boring discipline|Stop trying to impress your past|Your comfort zone is overbooked|Stop apologizing for taking space|Close the tabs in your head|The old story needs a new ending",
-timing:"Sooner than you think|After you stop watching the clock|When you are finally ready|Patience pays but slowly|Six weeks and one decision|When the moment stops being convenient|Everything changes right after you quit|Later than hoped earlier than feared|Next season brings the shift|Not today but sooner than fear|Right when you stop refreshing|Ten minutes after you stop caring|Within a year and a little drama|The moment arrives disguised as Monday",
-spirit:"You already know the answer|Stop looking outward start listening|Peace lives where the noise stops|You are more than your anxiety|The lesson repeats until learned|Your intuition is not shy|Become who you needed once|Truth first comfort later|Silence is the oracle here|Wonder is your homework|You are not lost just rerouting|The universe has terrible handwriting|Meaning is made not found|Ask what scares you most",
-general:"Look closer the clue is boring|The answer is rudely obvious|Less overthinking more doing|Ask a better question|The obvious answer is correct|Trust yourself you are annoyingly right|Everything works out eventually inconveniently|Patience reveals more than panic|Not all signs are signs|Some mysteries are just Tuesdays|You are overthinking again|The spirits are not paid enough for this|Coincidence maybe but I doubt it|Nothing is solved by worrying|Your question beats my answer|Some things are better unknown",
-yesno:"YES|NO|YES but not gracefully|NO and thank me later|Yes if you actually try|No but not forever|Probably so make a backup plan|Absolutely not Next question|Yes obviously why ask|Ask me when you are ready|The spirits say yes reluctantly|No Spare yourself|Yes and sooner than expected|Maybe it depends on your courage|YES|NO|Yes but read the fine print|No and honestly relax|Yes against all odds and logic|Only if you stop overthinking|Sadly yes|Thankfully no|Unlikely but I love your optimism|Obviously yes and you know it"};
-Object.keys(D).forEach(k=>D[k]=D[k].split("|"));
+selfdoubt:`No just undercaffeinated and overthinking
+You judge yourself badly and unfairly
+People who ask this are usually fine
+Your inner critic needs better material
+Plot twist you are doing fine
+You are unfinished not a failure
+The mirror is lying again
+Be nice to yourself the spirits are
+Not even close try again tomorrow
+You are being unfair to someone I like
+Tired maybe but never that
+The spirits vote you are fine
+Your inner voice is a terrible narrator
+You are doing better than your brain says
+That voice in your head lies
+Fire your inner critic they are terrible`,
+romance:`Your standards are in witness protection
+They are not busy they are bored
+Love is fine your taste is the issue
+You keep dating the same mistake
+Soon but your ex will text first
+Stop calling red flags a personality
+Someone hot and emotionally unavailable approaches
+Cupid is on strike because of you
+They like you but fear commitment and cardio
+Delete the ex then the app
+Your next love sits near your last regret
+The right one will not need decoding
+Love arrives when you stop stalking profiles
+You are not unlucky just unfiltered
+Ghosting you was their best personality trait
+Romance returns after you do laundry
+You will find love and then overthink it
+Stop texting them the spirits are embarrassed
+Someone is rehearsing hello for you
+They are the one if you ignore everything
+Your type is trouble in nice shoes
+You need less hope and more boundaries
+Love exists your timing does not
+Wear the good outfit for no reason
+Your soulmate is stuck in traffic`,
+relationship:`They miss you and hate it
+They still watch your stories
+They typed a novel then deleted it
+Closer than the group chat suggests
+Their silence is not a no
+They are waiting for you to cave
+They think of you annoyingly often
+Pride is costing you both
+They know and they are enjoying it
+They are keeping receipts
+Mixed signals are just a signal wearing sunglasses
+They like you more than their excuses
+They would reply but ego said no
+Stop reading tea leaves in texts
+The answer is in their actions
+They care more than they show
+They want you back but not the work
+They are thinking of you and wine
+Their friends know everything
+They will resurface at two in the morning
+Ask them directly they are not psychic
+They are scared and acting dumb
+They already regret it quietly`,
+wealth:`You are rich in potential and debt
+Money follows boring consistent habits
+Your wallet sees you coming
+Stop buying things to feel richer
+Fortune favors the stubbornly prepared
+Cash arrives late but dramatically
+Your savings account sends its regards
+Invest in skills not impulse purchases
+You will be comfortable and still complain
+The rich ancestors never sent a message
+Success wears unglamorous clothes
+A side hustle is calling pick up
+Your bank balance fears your potential
+Skip the latte pay the future
+Money loves a good spreadsheet
+Wealth yes peace costs extra
+Your credit card needs therapy
+You will get rich eventually and brag
+Pay yourself first the stars insist
+Rich in stories poor in timing
+Stop gambling on vibes
+Delete the shopping app tonight
+Your bills are plotting a comeback
+A windfall arrives and so does a bill`,
+career:`Quit the job not yourself
+Your boss fears your potential
+Another door awaits bring a crowbar
+Stop waiting to be noticed
+Resign dramatically but after payday
+Your talent is overqualified for this
+Opportunity knocks you keep muting it
+Ask for the promotion already
+This meeting could have been an email
+Your coworkers are not your friends
+Update the resume before they notice
+Burnout is not a personality
+Your manager takes credit and naps
+The corner office is overrated
+Trust the offer that scares you
+You are underpaid and overqualified again
+Hard work yes visibility too
+Your next job is already hiring
+Quit loudly after the bonus
+Stop doing the work of three people
+They need you more than you need them
+Spreadsheets will not save you pitch the idea
+Promotion arrives after you stop begging
+The interview goes better than your confidence
+Do the thing they said was impossible
+Your LinkedIn is lying and so is theirs`,
+future:`Chaos then unexpected competence
+The plot twist is you
+Brace for a pleasant disaster
+Good things arrive inconveniently
+A wiser you waits ahead
+Better than feared worse than hoped
+The best chapter has not started
+Something changes you will hate briefly
+Your future needs a rewrite
+The sequel beats the original
+Expect plot holes and a happy ending
+The universe is drafting your comeback
+Next year is nicer than this one
+A big surprise and a small mess
+You will laugh about this later
+Future you says stop worrying and hydrate
+You will be fine and mildly annoying
+Everything changes and so does your hairstyle
+A coincidence becomes a career
+Your glow up has a delay
+Something you ignored becomes important
+Someone will ruin your plans nicely
+Prepare for good news with bad timing
+The future is bright and slightly overbooked`,
+decision:`Do it afraid not unprepared
+Pick the option you regret less
+You already know ask anyway
+Delay is also a decision
+The brave choice is boring
+Sleep on it not forever
+Choose the path with better stories
+If it scares you slightly yes
+Fear is not a compass
+Flip a coin notice your disappointment
+Your gut called it already
+Say yes then figure it out
+Walk away it is not worth it
+Choose peace over proving a point
+Future you votes yes
+The safe option is a slow trap
+Stop polling friends decide
+The other option is a disguised mistake
+Do it before you talk yourself out
+Overthinking is not research
+Take the risk the couch will survive
+Neither option is perfect pick one
+The easy path comes with fees
+Choose what future you would brag about`,
+friendship:`Trust the friend who tells truth
+Not everyone claps when you win
+Keep the friends who show up
+One friend deserves an apology
+Reach out they are waiting
+Loyalty is shown not posted
+Fewer friends better friends
+Someone you doubt is loyal
+Trust slowly like a cat
+The loud ones leave first
+Your real friends are not performing
+Someone misses you and will not say
+Group chats lie friendships do not
+Forgive the small betrayals not the big
+One friend is jealous and smiling
+The quiet friend is the keeper
+They only text you when needed
+Plans are canceled but loyalty is not
+Someone talks about you kindly behind your back
+Stop carrying friendships alone
+They are not busy just avoiding
+Invite them anyway`,
+growth:`Let go of that grudge
+You are not behind just unfinished
+Forgive yourself the cringe years
+Stop auditioning for people leaving
+Release the version nobody asked for
+Growth feels like inconvenience
+Drop the weight not the dream
+Be kinder to yourself already
+Progress hides in boring discipline
+Stop trying to impress your past
+Your comfort zone is overbooked
+Stop apologizing for taking space
+Close the tabs in your head
+The old story needs a new ending
+Stop romanticizing your bad habits
+Your ex is not a hobby
+Therapy is cheaper than repeating this
+Outgrow the group chat drama
+Be the person your phone thinks you are
+Today you are allowed to be better
+Say no and survive it
+You are not stuck just comfortable`,
+timing:`Sooner than you think
+After you stop watching the clock
+When you are finally ready
+Patience pays but slowly
+Six weeks and one decision
+When the moment stops being convenient
+Everything changes right after you quit
+Later than hoped earlier than feared
+Next season brings the shift
+Not today but sooner than fear
+Right when you stop refreshing
+Ten minutes after you stop caring
+Within a year and a little drama
+The moment arrives disguised as Monday
+When your phone is finally ignored
+After one more embarrassing mistake
+Exactly when you give up pretending
+Sooner than your excuses expire
+The next full moon and one apology
+Faster than you can overthink it`,
+spirit:`You already know the answer
+Stop looking outward start listening
+Peace lives where the noise stops
+You are more than your anxiety
+The lesson repeats until learned
+Your intuition is not shy
+Become who you needed once
+Truth first comfort later
+Silence is the oracle here
+Wonder is your homework
+You are not lost just rerouting
+The universe has terrible handwriting
+Meaning is made not found
+Ask what scares you most
+The spirits are unionizing over your questions
+You came here to hear what you know
+Your soul is tired of your schedule
+Put the phone down and meet yourself
+Even ghosts overthink this one
+Gratitude is cheaper than therapy but pair them`,
+general:`Look closer the clue is boring
+The answer is rudely obvious
+Less overthinking more doing
+Ask a better question
+The obvious answer is correct
+Trust yourself you are annoyingly right
+Everything works out eventually inconveniently
+Patience reveals more than panic
+Not all signs are signs
+Some mysteries are just Tuesdays
+You are overthinking again
+The spirits are not paid enough for this
+Coincidence maybe but I doubt it
+Nothing is solved by worrying
+Your question beats my answer
+Some things are better unknown
+I have seen worse questions barely
+The answer is yes you will ignore it
+Ask me again after my coffee
+Stop asking spirits and start texting them
+The truth is closer than your excuses
+That is the third time you asked
+You already did the thing anyway`,
+yesno:`YES
+NO
+YES but not gracefully
+NO and thank me later
+Yes if you actually try
+No but not forever
+Probably so make a backup plan
+Absolutely not Next question
+Yes obviously why ask
+Ask me when you are ready
+The spirits say yes reluctantly
+No Spare yourself
+Yes and sooner than expected
+Maybe it depends on your courage
+YES
+NO
+Yes but read the fine print
+No and honestly relax
+Yes against all odds and logic
+Only if you stop overthinking
+Sadly yes
+Thankfully no
+Unlikely but I love your optimism
+Obviously yes and you know it
+Yes but you will not enjoy it
+No and your instincts agree
+Hell yes
+Hell no
+Not a chance but good effort
+Yes and you are welcome
+I would not bet on it
+The spirits are rolling their eyes yes
+Yes dramatically
+No but it will be funny`};
+Object.keys(D).forEach(k=>D[k]=D[k].split("\n").map(s=>s.trim()).filter(Boolean));
 const KW={selfdoubt:/\bam i (so |really |such a |just )?(stupid|dumb|ugly|worthless|a failure|useless|unlovable|too much|not enough|enough|a bad person|crazy)/,romance:/love|crush|romanc|date|dating|kiss|soulmate|marry|marriage|boyfriend|girlfriend|partner/,relationship:/miss me|thinking (of|about)|admire|\bex\b|them|secretly|text me|come back/,career:/job|career|work|boss|promotion|interview|opportunit|business|degree|study|school/,wealth:/money|rich|wealth|success|fortune|afford|invest|debt|salary/,decision:/should i|which|choose|decision|take this|accept|move to|quit/,friendship:/friend|trust|loyal|betray/,growth:/let go|heal|grow|forgive|habit|overcome|release|stupid|worthy/,timing:/when|how long|how soon|what time/,future:/future|next year|will happen|await|coming|destiny|fate/,spirit:/understand|meaning|purpose|soul|spirit|universe|learn|lesson/};
 const YN=/^\s*(will|is|are|am|does|do|did|can|could|would|has|have|should|was|shall)\b/i;
 const HARM=/suicid|kill myself|end my life|want to die|hurt myself|self.?harm|kill (him|her|them)|overdose/i;
