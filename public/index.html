@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Other Side</title>
+<meta name="claude:search" content="A virtual séance: an interactive Ouija board with a warm antique wooden look and candles. Ask a question and a heart-shaped planchette with a glass lens glides across the letters, spelling a short mysterious answer. For entertainment only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#0C0910;--plum:#211329;--lilac:#b89ad0;--cream:#eadcc0;--gold:#C6A46C;--amber:#F2A65A;--ink:#3a2411;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+body{background:radial-gradient(ellipse at 50% 20%,#2a1a36,var(--bg) 75%);min-height:100vh}
+.room{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 6% 22%,rgba(242,166,90,.2),transparent 30%),radial-gradient(circle at 96% 62%,rgba(242,166,90,.16),transparent 30%),radial-gradient(ellipse at center,transparent 50%,#000 110%);animation:flick 3.3s infinite alternate ease-in-out;transition:opacity 1.2s}
+@keyframes flick{0%{opacity:.85}35%{opacity:1}60%{opacity:.8}100%{opacity:.95}}
+body.dim .room{opacity:.4!important;animation:none}
+.dust i{position:fixed;width:2px;height:2px;border-radius:50%;background:var(--amber);opacity:0;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.5}100%{transform:translateY(-70vh) translateX(30px);opacity:0}}
+#veil{position:fixed;inset:0;background:var(--bg);animation:in 3s forwards;pointer-events:none;z-index:9}
+@keyframes in{to{opacity:0;visibility:hidden}}
+main{position:relative;max-width:940px;margin:0 auto;padding:22px 18px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.eye{margin:0;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--lilac);opacity:.8}
+h1{margin:0;font:400 clamp(30px,6vw,54px) 'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 18px rgba(234,220,192,.25)}
+.tag{margin:0;font-style:italic;font-size:17px;color:var(--lilac)}
+#say{min-height:1.6em;margin-top:8px;font:400 clamp(22px,4.6vw,38px) 'Cinzel',serif;letter-spacing:.3em;padding-left:.3em;color:#f2eaff;text-shadow:0 0 12px rgba(232,221,245,.7),0 0 32px rgba(150,110,200,.55)}
+#say:empty::before{content:"- - -";color:var(--cream);text-shadow:none;opacity:.8}
+#status{min-height:1.5em;font-style:italic;font-size:17px;color:var(--lilac);max-width:600px}
+.boardwrap{position:relative;width:100%;margin-top:6px;filter:drop-shadow(0 26px 34px rgba(0,0,0,.85))}
+svg{display:block;width:100%;height:auto}
+.candle{position:absolute;width:clamp(10px,2.3vw,20px);height:clamp(38px,8.5vw,74px);border-radius:3px;background:linear-gradient(90deg,#b9a47b,#f6e9c8 45%,#d8c294 72%,#9d8960);z-index:2;box-shadow:0 0 26px 6px rgba(242,166,90,.18)}
+.candle::before{content:"";position:absolute;left:50%;top:-80%;width:62%;height:75%;transform:translateX(-50%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 70%,#fff7d6,#F2A65A 55%,transparent 80%);box-shadow:0 0 22px 10px rgba(242,166,90,.5);transform-origin:50% 100%;animation:fl 1.3s infinite alternate ease-in-out}
+.candle::after{content:"";position:absolute;left:50%;top:-9%;width:2px;height:12%;background:#2a1a10;transform:translateX(-50%)}
+.candle.l{left:-1.4%;top:-3%}.candle.r{right:-1.4%;bottom:-3%}
+@keyframes fl{0%{transform:translateX(-50%) scale(1,1) rotate(-3deg)}100%{transform:translateX(-50%) scale(.9,1.1) rotate(3deg)}}
+.L{font:700 46px 'Cinzel',serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.N{font:700 34px 'Cinzel',serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.W{font:700 42px 'Cinzel',serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;letter-spacing:6px}
+.lit{fill:#fff3d2;stroke:#3a2411;stroke-width:1.4;paint-order:stroke}
+.t1{font:600 15px 'Cinzel',serif;letter-spacing:6px;fill:#4a2f17;text-anchor:middle}
+.t2{font:700 76px 'Cinzel',serif;letter-spacing:12px;fill:#3a2411;text-anchor:middle}
+.t3{font:600 10.5px 'Cinzel',serif;letter-spacing:4px;fill:#4a2f17;opacity:.75;text-anchor:middle}
+form{width:100%;max-width:640px;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+input{flex:1 1 260px;min-width:0;background:rgba(33,19,41,.6);backdrop-filter:blur(6px);border:1px solid rgba(184,154,208,.3);border-radius:10px;color:#f2eaff;font:400 20px 'Cormorant Garamond',serif;padding:12px 16px;outline:none}
+input::placeholder{color:rgba(184,154,208,.6)}
+button{background:rgba(33,19,41,.55);backdrop-filter:blur(6px);border:1px solid rgba(184,154,208,.25);color:var(--lilac);font:600 14.5px 'Cormorant Garamond',serif;padding:8px 14px;border-radius:8px;cursor:pointer}
+#ask{font-size:19px;color:var(--cream);background:linear-gradient(#4a3320,#2f1f12);border:1px solid rgba(198,164,108,.6);padding:10px 20px}
+button:hover:not(:disabled){box-shadow:0 0 14px rgba(242,166,90,.3);color:var(--amber)}
+button:disabled{opacity:.4;cursor:default}
+:is(button,input):focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.sub{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#hist{display:none;list-style:none;margin:0;padding:12px 16px;width:100%;max-width:640px;background:rgba(33,19,41,.6);border:1px solid rgba(184,154,208,.25);border-radius:10px;text-align:left;font-size:17px}
+#hist.on{display:block}#hist li{padding:4px 0;border-bottom:1px solid rgba(184,154,208,.12)}#hist li:last-child{border:0}#hist b{font-weight:600;color:var(--gold);letter-spacing:.14em}
+.foot{margin:6px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac);opacity:.75}
+@media(prefers-reduced-motion:reduce){.room,.dust i,.candle::before{animation:none}#veil{animation-duration:.01s}}
+</style></head><body>
+<div id="veil"></div><div class="room"></div><div class="dust" id="dust"></div>
+<main>
+<p class="eye">A virtual séance</p>
+<h1>The Other Side</h1>
+<p class="tag">Beyond the veil, a whisper awaits.</p>
+<div id="say" role="status" aria-live="polite" aria-label="Spirit answer"></div>
+<div id="status">The veil is thin tonight. Ask your question.</div>
+<div class="boardwrap"><i class="candle l"></i>
+<svg id="b" viewBox="0 0 1000 610" role="img" aria-label="Antique spirit board with a heart-shaped planchette">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .3" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 .12  0 0 0 0 .04  0 0 0 .5 0"/></filter>
+<filter id="eng" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.4" stdDeviation="0" flood-color="#f3d9a4" flood-opacity=".5"/></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+<radialGradient id="face" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#c9a068"/><stop offset=".55" stop-color="#a9794a"/><stop offset="1" stop-color="#76502a"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#2a1608" stop-opacity="0"/><stop offset="1" stop-color="#2a1608" stop-opacity=".55"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d643a"/><stop offset="1" stop-color="#553619"/></linearGradient>
+<linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a62"/><stop offset=".55" stop-color="#9a6a3a"/><stop offset="1" stop-color="#6e4623"/></linearGradient>
+<mask id="hm" maskUnits="userSpaceOnUse" x="-150" y="-150" width="300" height="300"><rect x="-150" y="-150" width="300" height="300" fill="#fff"/><circle r="34" fill="#000"/></mask>
+</defs>
+<rect x="2" y="2" width="996" height="606" rx="24" fill="url(#frame)"/>
+<rect x="14" y="14" width="972" height="582" rx="14" fill="url(#face)" stroke="#4a2f17" stroke-width="2"/>
+<rect x="14" y="14" width="972" height="582" rx="14" filter="url(#grain)"/>
+<rect x="14" y="14" width="972" height="582" rx="14" fill="url(#vig)"/>
+<rect x="30" y="30" width="940" height="550" rx="8" fill="none" stroke="#4a2f17" stroke-width="1.5" opacity=".5"/>
+<g fill="none" stroke="#4a2f17" stroke-width="2" stroke-linecap="round" opacity=".75">
+<path stroke-width="3" d="M44 110V46H108M956 110V46H892M44 500V564H108M956 500V564H892"/>
+<path opacity=".6" d="M120 392Q500 352 880 392"/>
+<circle cx="170" cy="80" r="17"/><path d="M158 80q4 4 8 0M174 80q4 4 8 0M162 88q8 7 16 0"/>
+<path id="rays"/>
+<path fill="#4a2f17" fill-opacity=".8" d="M868 56a25 25 0 1 0 0 46a20 20 0 1 1 0-46z"/>
+<path fill="#4a2f17" d="M888 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+<g transform="translate(112 486)"><path d="M-44 0Q0-26 44 0Q0 26-44 0z"/><circle r="9"/><path d="M-30-12l-6-9M0-20v-10M30-12l6-9"/></g>
+<g transform="translate(888 486)"><path d="M-44 0Q0-26 44 0Q0 26-44 0z"/><circle r="9"/><path d="M-30-12l-6-9M0-20v-10M30-12l6-9"/></g>
+</g>
+<text class="t1" x="500" y="66">THE MYSTIC ORACLE</text>
+<text class="t2" x="500" y="128">OUIJA</text>
+<text class="t3" x="500" y="152">THE MYSTERIES OF THE UNKNOWN</text>
+<text class="t3" x="500" y="572">UNTIL THE VEIL OPENS AGAIN</text>
+<g id="bd" filter="url(#eng)"></g>
+<g id="pn" style="will-change:transform">
+<g mask="url(#hm)"><path transform="translate(9 20)" fill="#000" opacity=".5" filter="url(#blur)" d="M0 70C-19 55-72 22-72-24C-72-55-50-68-30-68C-15-68-4-60 0-48C4-60 15-68 30-68C50-68 72-55 72-24C72 22 19 55 0 70Z"/></g>
+<path fill="url(#pw)" fill-rule="evenodd" stroke="#e0bd78" stroke-width="2.5" d="M0 70C-19 55-72 22-72-24C-72-55-50-68-30-68C-15-68-4-60 0-48C4-60 15-68 30-68C50-68 72-55 72-24C72 22 19 55 0 70ZM34 0A34 34 0 1 0-34 0A34 34 0 1 0 34 0Z"/>
+<path transform="scale(.86)" fill="none" stroke="#f0d79b" stroke-width="1.2" opacity=".55" d="M0 70C-19 55-72 22-72-24C-72-55-50-68-30-68C-15-68-4-60 0-48C4-60 15-68 30-68C50-68 72-55 72-24C72 22 19 55 0 70Z"/>
+<circle r="34" fill="none" stroke="#e0bd78" stroke-width="4"/><circle r="38" fill="none" stroke="#5a3a1c" stroke-width="1" opacity=".6"/>
+<path d="M-24-14A28 28 0 0 1-8-26" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+<path fill="#f0d79b" opacity=".75" d="M0-58l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5zM0 50l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+</g>
+</svg><i class="candle r"></i></div>
+<form id="f" autocomplete="off"><input id="q" maxlength="140" placeholder="Ask your question..." aria-label="Your question"><button id="ask">Ask the Spirits</button></form>
+<div class="sub"><button id="snd" aria-pressed="false">Sound off</button><button id="skip" disabled>Skip animation</button><button id="hbtn" aria-expanded="false">Reading history</button><button id="end">End session</button></div>
+<ul id="hist" aria-label="Reading history"></ul>
+<p class="foot">For entertainment &amp; reflection only · a fictional oracle</p>
+</main>
+<script>
+// ---------- Fallback answer engine ----------
+const D={
+selfdoubt:"No just undercaffeinated and overthinking|You judge yourself badly and unfairly|People who ask this are usually fine|Your inner critic needs better material|Plot twist you are doing fine|You are unfinished not a failure|The mirror is lying again|Be nice to yourself the spirits are|Not even close try again tomorrow|You are being unfair to someone I like|Tired maybe but never that|The spirits vote you are fine",
+romance:"Love exists your timing does not|They like you tell them|Delete the app meet someone|Love arrives when you stop checking|Raise your standards not your hopes|Stop auditioning start being yourself|Soon but wear something decent|Your type is the problem|Someone nearby is equally nervous|Love needs you to show up|The right one will not need decoding|Yes but not who you expect|Stop dating your imagination|They are real and slightly late|Your ex is not a sign|Romance waits behind your pride|Someone is rehearsing hello for you|Fewer red flags more green lights",
+relationship:"They miss you but hide it|They still check your profile|Say the thing already|They are as nervous as you|Closer than the group chat suggests|They wish you would text first|Pride is costing you both|Their silence is not a no|They think of you annoyingly often|Ask them directly|Mixed signals are just signals|They are waiting for you to move|They remember the small things|Stop reading tea leaves in texts|The answer is in their actions|They care more than they show",
+wealth:"Money follows boring consistent habits|Wealth comes after you stop spending it|Fortune favors the stubbornly prepared|Success wears unglamorous clothes|Cash arrives late but dramatically|The treasure is your persistence|Invest in skills not fantasies|Comfortable yes rich eventually|Your savings account is lonely|Wealth yes peace costs extra|Stop buying things to feel richer|A side hustle is calling|Your bank balance fears your potential|Rich in stories poor in timing|Money loves a good spreadsheet|Pay yourself first the stars insist",
+career:"Quit the job not yourself|Your boss fears your potential|Another door awaits bring a crowbar|Stop waiting to be noticed|Resign dramatically but after payday|Your talent is overqualified for this|Opportunity knocks you keep muting it|Ask for the promotion already|Change careers your future self insists|The corner office is overrated|Update your resume before they notice|Your next job is already hiring|This meeting could have been an email|Hard work yes visibility too|Trust the offer that scares you|Burnout is not a personality",
+future:"Chaos then unexpected competence|The plot twist is you|Brace for a pleasant disaster|Good things arrive inconveniently|A wiser you waits ahead|Better than feared worse than hoped|The best chapter has not started|Something changes you will hate briefly|Fewer worries more laundry|Your future needs a rewrite|The sequel beats the original|Expect plot holes and a happy ending|The universe is drafting your comeback|Next year is nicer than this one|A big surprise and a small mess|You will laugh about this later",
+decision:"Do it afraid not unprepared|Pick the option you regret less|You already know ask anyway|Delay is also a decision|The brave choice is boring|Sleep on it not forever|Choose the path with better stories|If it scares you slightly yes|Fear is not a compass|The other option is worse|Flip a coin notice your disappointment|Your gut called it already|Say yes then figure it out|Walk away it is not worth it|Choose peace over proving a point|Future you votes yes",
+friendship:"Trust the friend who tells truth|Not everyone claps when you win|Keep the friends who show up|One friend deserves an apology|Reach out they are waiting|Loyalty is shown not posted|Fewer friends better friends|Someone you doubt is loyal|Trust slowly like a cat|The loud ones leave first|Your real friends are not performing|Someone misses you and will not say|Group chats lie friendships do not|Forgive the small betrayals not the big",
+growth:"Let go of that grudge|You are not behind just unfinished|Forgive yourself the cringe years|Stop auditioning for people leaving|Release the version nobody asked for|Growth feels like inconvenience|Drop the weight not the dream|Be kinder to yourself already|Progress hides in boring discipline|Stop trying to impress your past|Your comfort zone is overbooked|Stop apologizing for taking space|Close the tabs in your head|The old story needs a new ending",
+timing:"Sooner than you think|After you stop watching the clock|When you are finally ready|Patience pays but slowly|Six weeks and one decision|When the moment stops being convenient|Everything changes right after you quit|Later than hoped earlier than feared|Next season brings the shift|Not today but sooner than fear|Right when you stop refreshing|Ten minutes after you stop caring|Within a year and a little drama|The moment arrives disguised as Monday",
+spirit:"You already know the answer|Stop looking outward start listening|Peace lives where the noise stops|You are more than your anxiety|The lesson repeats until learned|Your intuition is not shy|Become who you needed once|Truth first comfort later|Silence is the oracle here|Wonder is your homework|You are not lost just rerouting|The universe has terrible handwriting|Meaning is made not found|Ask what scares you most",
+general:"Look closer the clue is boring|The answer is rudely obvious|Less overthinking more doing|Ask a better question|The obvious answer is correct|Trust yourself you are annoyingly right|Everything works out eventually inconveniently|Patience reveals more than panic|Not all signs are signs|Some mysteries are just Tuesdays|You are overthinking again|The spirits are not paid enough for this|Coincidence maybe but I doubt it|Nothing is solved by worrying|Your question beats my answer|Some things are better unknown",
+yesno:"YES|NO|YES but not gracefully|NO and thank me later|Yes if you actually try|No but not forever|Probably so make a backup plan|Absolutely not Next question|Yes obviously why ask|Ask me when you are ready|The spirits say yes reluctantly|No Spare yourself|Yes and sooner than expected|Maybe it depends on your courage|YES|NO|Yes but read the fine print|No and honestly relax|Yes against all odds and logic|Only if you stop overthinking|Sadly yes|Thankfully no|Unlikely but I love your optimism|Obviously yes and you know it"};
+Object.keys(D).forEach(k=>D[k]=D[k].split("|"));
+const KW={selfdoubt:/\bam i (so |really |such a |just )?(stupid|dumb|ugly|worthless|a failure|useless|unlovable|too much|not enough|enough|a bad person|crazy)/,romance:/love|crush|romanc|date|dating|kiss|soulmate|marry|marriage|boyfriend|girlfriend|partner/,relationship:/miss me|thinking (of|about)|admire|\bex\b|them|secretly|text me|come back/,career:/job|career|work|boss|promotion|interview|opportunit|business|degree|study|school/,wealth:/money|rich|wealth|success|fortune|afford|invest|debt|salary/,decision:/should i|which|choose|decision|take this|accept|move to|quit/,friendship:/friend|trust|loyal|betray/,growth:/let go|heal|grow|forgive|habit|overcome|release|stupid|worthy/,timing:/when|how long|how soon|what time/,future:/future|next year|will happen|await|coming|destiny|fate/,spirit:/understand|meaning|purpose|soul|spirit|universe|learn|lesson/};
+const YN=/^\s*(will|is|are|am|does|do|did|can|could|would|has|have|should|was|shall)\b/i;
+const HARM=/suicid|kill myself|end my life|want to die|hurt myself|self.?harm|kill (him|her|them)|overdose/i;
+let recent=[];
+function classify(q){q=q.toLowerCase();let topic="general";for(const k in KW)if(KW[k].test(q)){topic=k;break}
+ return{topic,yn:YN.test(q)&&topic!=="timing"}}
+const seqOf=a=>(a==="YES"||a==="NO")?[a]:a.split("").map(x=>x===" "?"SPACE":x);
+function pick(q){const{topic,yn}=classify(q);
+ let pool=D[topic].map(t=>({t,w:3,id:topic+t}));
+ if(yn&&topic!=="selfdoubt")pool=pool.concat(D.yesno.map(t=>({t,w:/^(YES|NO)$/.test(t)?1:4,id:"yn"+t})));
+ pool=pool.filter(p=>!recent.includes(p.id));if(!pool.length){recent=[];return pick(q)}
+ let r=Math.random()*pool.reduce((a,p)=>a+p.w,0),c=pool[0];for(const p of pool){if((r-=p.w)<=0){c=p;break}}
+ recent.push(c.id);if(recent.length>10)recent.shift();
+ const a=c.t.toUpperCase().replace(/[^A-Z ]/g,"");return{answer:a,sequence:seqOf(a)}}
+// ---------- Spirit voice (server, with local fallback) ----------
+async function getAnswer(text){
+ try{const r=await fetch("/api/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text,recent:recent.slice(-5)})});
+  if(r.ok){const j=await r.json();if(j&&j.answer){recent.push(j.answer);if(recent.length>10)recent.shift();return{answer:j.answer,sequence:seqOf(j.answer)}}}}catch(e){}
+ return pick(text)}
+// ---------- Board ----------
+const NS="http://www.w3.org/2000/svg",pos={},bd=document.getElementById("bd"),els={};
+function put(k,x,y,txt,cls,rot){const t=document.createElementNS(NS,"text");t.setAttribute("x",x+(cls==="W"?3:0));t.setAttribute("y",y);t.setAttribute("class",cls);if(rot)t.setAttribute("transform",`rotate(${rot} ${x} ${y})`);t.textContent=txt;bd.appendChild(t);pos[k]={x,y};els[k]=t}
+const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+for(let i=0;i<26;i++){const row=i<13?0:1,j=row?i-13:i,u=(j-6)/6,x=97+j*66.8,y=(row?344:253)-38*(1-u*u);put(A[i],x,y,A[i],"L",Math.atan(12.7*u/66.8)*180/Math.PI)}
+"1234567890".split("").forEach((n,i)=>{const u=(i-4.5)/4.5;put(n,202+i*66.2,452-8*(1-u*u),n,"N")});
+put("YES",142,150,"YES","W");put("NO",858,150,"NO","W");put("GOODBYE",500,520,"GOODBYE","W");
+let rp="";for(let i=0;i<16;i++){const a=i*Math.PI/8,l=i%2?27:32;rp+=`M${170+Math.cos(a)*21} ${80+Math.sin(a)*21}L${170+Math.cos(a)*l} ${80+Math.sin(a)*l}`}
+document.getElementById("rays").setAttribute("d",rp);
+// ---------- Planchette ----------
+const pn=document.getElementById("pn"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let P={x:500,y:410,r:0},run=0,skipped=false;
+const rnd=(a,b)=>a+Math.random()*(b-a),sleep=ms=>new Promise(r=>setTimeout(r,skipped?0:ms*(reduce?.35:1)));
+function draw(){pn.setAttribute("transform",`translate(${P.x} ${P.y}) rotate(${P.r})`)}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function tween(tx,ty,dur,bend,token){return new Promise(res=>{if(skipped||token!==run){P.x=tx;P.y=ty;draw();return res()}
+ const x0=P.x,y0=P.y,dx=tx-x0,dy=ty-y0,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,t0=performance.now();let px=x0;
+ (function f(now){if(token!==run)return res();const t=Math.min(1,(now-t0)/dur),e=ease(t),b=Math.sin(Math.PI*t)*bend;
+ P.x=x0+dx*e+nx*b;P.y=y0+dy*e+ny*b;P.r+=((P.x-px)*.9-P.r)*.12;px=P.x;draw();t<1?requestAnimationFrame(f):res()})(t0)})}
+function tremble(token,ms){const t0=performance.now(),bx=P.x,by=P.y;return new Promise(res=>{(function f(now){if(token!==run||skipped)return res();const k=1-(now-t0)/ms;if(k<=0){P.x=bx;P.y=by;draw();return res()}
+ P.x=bx+rnd(-2.5,2.5)*k;P.y=by+rnd(-2.5,2.5)*k;P.r*=.9;draw();requestAnimationFrame(f)})(t0)})}
+async function goto(k,token,first){const tg=pos[k],dist=Math.hypot(tg.x-P.x,tg.y-P.y),dur=Math.min(650,250+dist*.7)*rnd(.9,1.15)*(reduce?.4:1);
+ if(first)await sleep(rnd(300,700));
+ if(Math.random()<.22&&dist>60){const o=rnd(14,26),ux=(tg.x-P.x)/dist,uy=(tg.y-P.y)/dist;await tween(tg.x+ux*o,tg.y+uy*o,dur,rnd(-22,22),token);await tween(tg.x,tg.y,rnd(120,220),0,token)}
+ else await tween(tg.x,tg.y,dur,rnd(-26,26),token);
+ await tremble(token,rnd(100,250))}
+// ---------- Audio ----------
+let ac=null,snd=false;try{snd=localStorage.getItem("ouija-snd")==="1"}catch(e){}
+const sb=document.getElementById("snd");function sbUp(){sb.textContent="Sound "+(snd?"on":"off");sb.setAttribute("aria-pressed",snd)}sbUp();
+function chime(f){if(!snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.05,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.3)}catch(e){}}
+sb.onclick=()=>{snd=!snd;try{localStorage.setItem("ouija-snd",snd?"1":"0")}catch(e){}sbUp();if(snd)chime(330)};
+// ---------- Session ----------
+const say=document.getElementById("say"),st=document.getElementById("status"),q=document.getElementById("q"),ask=document.getElementById("ask"),skip=document.getElementById("skip"),endb=document.getElementById("end"),hist=document.getElementById("hist"),hbtn=document.getElementById("hbtn");
+let state="IDLE";const log=[];
+const MSG=["Something is listening...","The veil is shifting...","A presence draws near...","The silence is breaking...","The spirits are gathering..."];
+const IDLE="The veil is thin tonight. Ask your question.";
+function light(k,on){els[k]&&els[k].classList.toggle("lit",on)}
+function renderHist(){hist.textContent="";if(!log.length){const li=document.createElement("li");li.textContent="No readings yet.";hist.appendChild(li);return}
+ log.slice().reverse().forEach(e=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=e.a;li.append(b," — ",e.q);hist.appendChild(li)})}
+hbtn.onclick=()=>{const on=hist.classList.toggle("on");hbtn.setAttribute("aria-expanded",on);renderHist()};
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();
+ if(state!=="IDLE")return;const text=q.value.trim();
+ if(text.length<3){st.textContent="Speak your question to the board.";q.focus();return}
+ if(HARM.test(text)){st.textContent="This board is only a game. If you are in pain or in danger, please reach out to someone you trust or a local crisis line. You deserve real support.";return}
+ state="CONNECTING";ask.disabled=q.disabled=true;skip.disabled=false;skipped=false;say.textContent="";document.body.classList.add("dim");
+ st.textContent=MSG[Math.floor(Math.random()*MSG.length)];chime(110);
+ const token=++run,rp=getAnswer(text);q.value="";
+ await tremble(token,rnd(1000,1600));const r=await rp;if(token!==run)return;
+ state="SPELLING";st.textContent="";let shown="",prev=null;
+ for(let i=0;i<r.sequence.length;i++){const s=r.sequence[i];if(token!==run)return;
+  if(s==="SPACE"){shown+=" ";say.textContent=shown;await sleep(rnd(400,800));continue}
+  if(s===prev)await tween(P.x+rnd(30,50),P.y+rnd(-30,-15),rnd(150,250),0,token);
+  await goto(s,token,i===0);if(token!==run)return;
+  shown+=s;say.textContent=shown;prev=s;light(s,true);chime(440+(s.charCodeAt(0)%12)*30);setTimeout(()=>light(s,false),800)}
+ state="COMPLETED";await sleep(rnd(800,1200));if(token!==run)return;
+ say.textContent=r.answer;log.push({q:text,a:r.answer});if(hist.classList.contains("on"))renderHist();
+ document.body.classList.remove("dim");skip.disabled=true;st.textContent="Ask again, or end the session.";
+ state="IDLE";ask.disabled=q.disabled=false;q.focus()};
+skip.onclick=()=>{skipped=true};
+endb.onclick=async()=>{if(state==="CLOSING")return;
+ if(state==="SESSION_ENDED"){state="IDLE";say.textContent="";st.textContent=IDLE;document.body.classList.remove("dim");ask.disabled=q.disabled=false;endb.textContent="End session";return}
+ const token=++run;skipped=false;state="CLOSING";ask.disabled=q.disabled=true;skip.disabled=true;say.textContent="";st.textContent="Farewell...";
+ await goto("GOODBYE",token,true);if(token!==run)return;light("GOODBYE",true);chime(220);document.body.classList.add("dim");
+ say.textContent="GOODBYE";st.textContent="The silence returns. Until we meet again.";state="SESSION_ENDED";endb.textContent="Begin again"};
+const dust=document.getElementById("dust"),n=matchMedia("(max-width:700px)").matches?10:22;
+for(let i=0;i<n;i++){const d=document.createElement("i");d.style.left=rnd(0,100)+"vw";d.style.top=rnd(40,105)+"vh";d.style.animationDuration=rnd(9,18)+"s";d.style.animationDelay=-rnd(0,15)+"s";dust.appendChild(d)}
+draw();
+</script></body></html>
